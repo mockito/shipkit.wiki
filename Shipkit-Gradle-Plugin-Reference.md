@@ -1,5 +1,3 @@
-## Shipkit Gradle Plugin Reference
-
 Shipkit offers Gradle plugins that hide most complexity of shipping releases.
 
 ### Core use cases
