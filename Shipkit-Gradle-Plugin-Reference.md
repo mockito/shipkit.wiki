@@ -2,8 +2,8 @@
 
 Shipkit is a toolkit of shipping it. You have code that wants to be delivered to your clients, Shipkit has tools to help you out:
  - automatic version bumps - don’t waste time managing your version manually
- - automatically generated changelog - offer your customer clean information what changed and why
- - changelog that highlights each individual contributor by name - build engaged community
+ - automatically generated release notes - offer your customer clean information what changed and why
+ - release notes that highlight each individual contributor by name - build engaged community
  - avoiding publishing binaries if nothing changed - respect your customers’ time
  - automatically ship to Bintray and Maven Central - use every opportunity to give your product to the hands of customers.
 
@@ -28,7 +28,7 @@ For engineers who want to use some parts of Shipkit tooling, but not all. Useful
 |-----------|------------------------|-----------------------|
 |manage software version|load version from file and bump version|```org.shipkit.versioning-base```|
 |manage software version|load, bump version, and push to repo|```org.shipkit.versioning```|
-|manage changelog|automatically generate changelog|```org.shipkit.changelog-base```|
-|manage changelog|generate changelog and push to repo|```org.shipkit.changelog```|
+|manage release notes|automatically generate notes|```org.shipkit.release-notes-base```|
+|manage release notes|generate notes and push to repo|```org.shipkit.release-notes```|
 
 
