@@ -20,6 +20,14 @@ For engineers who have code to ship but no existing automation to make it happen
 | Java library    |```org.shipkit.java``` |
 | Gradle plugin   |```org.shipkit.gradle-plugin``` |
 
+#### Shipping Gradle plugin
+
+tbd.
+
+#### Shipping Java library
+
+tbd.
+
 ### Advanced use cases
 
 For engineers who want to use some parts of Shipkit tooling, but not all. Useful when there is some existing release automation with some gaps that Shipkit can close.
