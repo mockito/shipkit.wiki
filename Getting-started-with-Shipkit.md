@@ -40,7 +40,7 @@ At the beginning of shipkit.gradle you can find shipkit extension:
         gitHub.readOnlyAuthToken = "e7fe8fcfd6ffedac384c8c4c71b2a48e646"
     }
 
-Property github.repository is by default filled with your remote origin URL so usually you can start with only changing github.readOnlyAuthToken. By default it's a token for shipkit-org account. It is sufficient to test release locally. To perform write operations (like git push) you would need a write token but if you don't specify it Shipkit will use your local GitHub authentication. See https://github.com/mockito/shipkit/wiki/_new#github
+Property **github.repository** is by default filled with your remote origin URL, while **github.readOnlyAuthToken** is set to the token for shipkit-org account. It is sufficient to test release locally. To perform write operations (like git push) you would need a write token but if you don't specify it Shipkit will use your local GitHub authentication. See [here for more information](https://github.com/mockito/shipkit/wiki/Getting-started-with-Shipkit#github)
 
 # Bintray configuration
 Bintray configuration of the generated shipkit.gradle looks like this:
@@ -80,12 +80,14 @@ It will use your local GitHub authentication, Shipkit Bootstrap Bintray reposito
 When you are done testing Shipkit and you want to use it on production there is only a couple of things you need to do. 
 
 ## GitHub
-You need to [generate this token on GitHub](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/). As the name of the property suggests you should not give attach any scopes with write access to this API key. You will of course also need another API key, so that Shipkit can push updated resources (version, release notes) to your GitHub repo. The best way to provide Shipkit with it is to set environment variable GH_WRITE_TOKEN.
+You need to [generate read-only token on GitHub](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/). As the name of the property suggests you should not give any scopes with write access to this API key. You will of course also need another API key, so that Shipkit can push updated resources (version, release notes) to your GitHub repo. The best way to provide Shipkit with it is to set on Travis environment variable **GH_WRITE_TOKEN**.
+
+## Shipkit
 There is a lot of other properties that you can change in shipkit extension. You can find them [here](https://github.com/mockito/shipkit/blob/master/subprojects/shipkit/src/main/groovy/org/shipkit/gradle/configuration/ShipkitConfiguration.java).
 
 ## Bintray
 You need to change default values in shipkit.gradle to the appropriate ones for your project. For this you have to create a Bintray account, add organisation and at least one repository. Shipkit uses Gradle Bintray Plugin underneath and the same Bintray extension, so you [can check its documentation](https://github.com/bintray/gradle-bintray-plugin) to get more details and other properties you can configure.
-Additionally you have to set **bintray.key** property, or, a more recommended solution, set **BINTRAY_API_KEY** environment variable. We will later in this tutorial get to setting it on Travis. This property you fill with [your generated Bintray API key](https://bintray.com/docs/usermanual/intro/intro_bintraysecurity.html#_api_keys).
+Additionally you have to set **bintray.key** property, or, a more recommended solution, set on Travis **BINTRAY_API_KEY** environment variable. This property you fill with [your generated Bintray API key](https://bintray.com/docs/usermanual/intro/intro_bintraysecurity.html#_api_keys).
 
 ## Travis configuration
 You can sign in to Travis with your GitHub account, and then you need to enable your project to be built on Travis.
@@ -119,7 +121,7 @@ Here is how generated (by running initShipkit task) .travis.yml file looks like
       - - ./gradlew build -s && ./gradlew ciPerformRelease
 
 Interesting part for us is what happens in after_success.
-Not only a regular "gradle build" but also Shipkit task - "ciPerformRelease". 
+Not only a regular "gradle build" but also a Shipkit task - "ciPerformRelease". 
 This task aggregates a few other tasks:
 * **assertReleaseNeeded** which checks if release should be made during this build. There is a number of ways how you can skip release — eg. by using **[ci skip-release]** in your commit message or set **SKIP_RELEASE** environment variable. You can find more ways here.
 * **ciReleasePrepare** that sets up Git configuration on Travis, eg. sets git.user and git.email properties
