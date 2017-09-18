@@ -1,3 +1,8 @@
+# Please help!
+We hope this documentation is useful to setup up Shipkit. Please help us maintain it! If you find the information incorrect or would like to contribute please [open a ticket](https://github.com/mockito/shipkit/issues/new) and we will happily give you collaborator rights to the repository. GitHub does not support pull request to wiki's out of the box [but workarounds exist](https://stackoverflow.com/questions/10642928/how-to-pull-request-a-wiki-page-on-github).
+
+Thank you for using Shipkit!!!
+
 # Adding dependency
 First step on the way to use Shipkit is adding a dependency on “org.shipkit:shipkit:${version}” which currently can be downloaded from “https://plugins.gradle.org/m2/”, so you need to add this Maven repository to your gradle configuration if you don’t already have it. Additionally you need to apply “org.shipkit.java” plugin, only in your root project.
 
