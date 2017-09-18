@@ -125,3 +125,11 @@ The "script" part of Travis CI setup consists of 2 operations separate with "&&"
 * **performRelease** which, among others, bumps PATCH part of the semantic version in your version.properties, updates release notes and publishes artifacts to Bintray
 
 This is it! Shipkit is now configured in your project. You can try it by pushing anything to master, which should start the Travis build.
+
+# Reference projects
+
+Sometimes it is best to lear from real projects. You can view "shipkit.gradle", ".travis.yml" and "build.gradle" of projects that already use Shipkit:
+ - Shipkit Minimum Example - coming soon!
+ - [Shipkit Example](https://github.com/mockito/shipkit-example) - small and simple example, best to get started
+ - [Mockito](https://github.com/mockito/mockito) - real project with various interesting Shipkit customizations
+ - [Powermock](https://github.com/powermock/powermock) - another real project
