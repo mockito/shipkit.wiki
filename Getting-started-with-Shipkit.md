@@ -40,7 +40,7 @@ At the beginning of shipkit.gradle you can find shipkit extension:
         gitHub.readOnlyAuthToken = "e7fe8fcfd6ffedac384c8c4c71b2a48e646"
     }
 
-Property **github.repository** is by default filled with your remote origin URL, while **github.readOnlyAuthToken** is set to the token for shipkit-org account. It is sufficient to test release locally. To perform write operations (like git push) you would need a write token but if you don't specify it Shipkit will use your local GitHub authentication. See [here for more information](https://github.com/mockito/shipkit/wiki/Getting-started-with-Shipkit#github)
+Property **github.repository** is by default filled with your remote origin URL, while **github.readOnlyAuthToken** is set to the token for generic [shipkit-org](https://github.com/shipkit-org) account. It is sufficient to test release locally. To perform write operations (like git push) you would need a write token but if you don't specify it Shipkit will use your local GitHub authentication. See [here for more information](https://github.com/mockito/shipkit/wiki/Getting-started-with-Shipkit#github)
 
 # Bintray configuration
 Bintray configuration of the generated shipkit.gradle looks like this:
