@@ -86,8 +86,11 @@ You need to [generate personal access tokens on GitHub](https://help.github.com/
 There is a lot of other properties that you can change in shipkit extension. You can find them [here](https://github.com/mockito/shipkit/blob/master/subprojects/shipkit/src/main/groovy/org/shipkit/gradle/configuration/ShipkitConfiguration.java).
 
 ## Bintray
-You need to change default values in shipkit.gradle to the appropriate ones for your project. For this you have to create a Bintray account, add organisation and at least one repository. Shipkit uses Gradle Bintray Plugin underneath and the same Bintray extension, so you [can check its documentation](https://github.com/bintray/gradle-bintray-plugin) to get more details and other properties you can configure.
-Additionally you have to set **bintray.key** property, or, a more recommended solution, set on Travis **BINTRAY_API_KEY** environment variable. This property you fill with [your generated Bintray API key](https://bintray.com/docs/usermanual/intro/intro_bintraysecurity.html#_api_keys).
+You need to change default values in shipkit.gradle to the appropriate ones for your project. For this you have to sign up for Bintray's free open source plan, and at least one repository. See Bintray's [getting started guide](https://bintray.com/docs/usermanual/starting/starting_gettingstarted.html).
+
+Once you created Bintray account, please generate [Bintray API key](https://bintray.com/docs/usermanual/interacting/interacting_interacting.html#anchorAPIKEY) so that you can publish automatically to your repositories. For safety, don't check in the API key to Git. Instead, configure **BINTRAY_API_KEY** environment variable in [Travis CI repository settings](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings).
+
+Finally, configure few other Bintray settings in "shipkit.gradle" file, like repo name, user name, etc. Shipkit uses Gradle Bintray Plugin underneath and its Bintray extension, so you [can check the documentation](https://github.com/bintray/gradle-bintray-plugin) to get more details and other properties you can configure.
 
 ## Travis configuration
 You can sign in to Travis with your GitHub account, and then you need to enable your project to be built on Travis.
