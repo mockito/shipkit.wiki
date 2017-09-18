@@ -94,7 +94,7 @@ Finally, configure few other Bintray settings in "shipkit.gradle" file, like rep
 
 ## Travis configuration
 You can sign in to Travis with your GitHub account, and then you need to enable your project to be built on Travis.
-Here is how generated (by running initShipkit task) .travis.yml file looks like:
+Here is how generated (by running initShipkit task) ".travis.yml" file looks like:
     
     # More details on how to configure the Travis build
     # https://docs.travis-ci.com/user/customizing-the-build/
@@ -115,17 +115,11 @@ Here is how generated (by running initShipkit task) .travis.yml file looks like
       except:
       - /^v\d/
     
-    #build and test the release logic
+    #Build and perform release (if needed)
     script:
-      - ./gradlew build -s -i
-    
-    #check release criteria and make release if criteria are met!
-    after_success:
-      - - ./gradlew build -s && ./gradlew ciPerformRelease
+     - ./gradlew build -s && ./gradlew ciPerformRelease
 
-Interesting part for us is what happens in after_success.
-Not only a regular "gradle build" but also a Shipkit task - "ciPerformRelease". 
-This task aggregates a few other tasks:
+The "script" part of Travis CI setup consists of 2 operations separate with "&&". This is the easiest way to configure releases in Travis. The first operation is typically the "build" command, but you totally configure it. Second operation uses "&&" so that it is only triggered if the build succeeds. "ciPerformRelease" task is the core of Shipkit, it aggregates few other tasks:
 * **assertReleaseNeeded** which checks if release should be made during this build. There is a number of ways how you can skip release — eg. by using **[ci skip-release]** in your commit message or set **SKIP_RELEASE** environment variable. You can find more ways here.
 * **ciReleasePrepare** that sets up Git configuration on Travis, eg. sets git.user and git.email properties
 * **performRelease** which, among others, bumps PATCH part of the semantic version in your version.properties, updates release notes and publishes artifacts to Bintray
