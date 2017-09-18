@@ -1,5 +1,5 @@
 # Please help!
-We hope this documentation is useful to setup up Shipkit. Please help us maintain it! If you find the information incorrect or would like to contribute please [open a ticket](https://github.com/mockito/shipkit/issues/new) and we will happily give you collaborator rights to the repository. GitHub does not support pull request to wiki's out of the box [but workarounds exist](https://stackoverflow.com/questions/10642928/how-to-pull-request-a-wiki-page-on-github).
+We hope this documentation is useful to setup up Shipkit for your project. Please help us maintain it! If you find the information incorrect, or would like to contribute please [open a ticket](https://github.com/mockito/shipkit/issues/new) so that we can give you collaborator rights to the repository. You can also contribute by sending GitHub pull request to the wiki using a [creative GitHub hack](https://stackoverflow.com/questions/10642928/how-to-pull-request-a-wiki-page-on-github).
 
 Thank you for using Shipkit!!!
 
