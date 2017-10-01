@@ -1,5 +1,8 @@
 Welcome to Shipkit wiki!
 
+See our [Documentation index](https://github.com/mockito/shipkit#documentation)
+
+Old wiki pages that are getting moved to checked-in markdown files:
+
  - [Shipkit Gradle Plugin Reference](https://github.com/mockito/shipkit/wiki/Shipkit-Gradle-Plugin-Reference)
- - [Getting started with Shipkit](https://github.com/mockito/shipkit/wiki/Getting-started-with-Shipkit)
  - [Conferences and Meetups](https://github.com/mockito/shipkit/wiki/Conferences-and-Meetups)
